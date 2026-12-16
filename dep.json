@@ -110,7 +110,7 @@
         {
           "id": "dep_s2_agc",
           "type": "wms",
-          "name": "Pacific Aboveground Carbon (Alpha)",
+          "name": "Pacific Above-Ground Carbon (Alpha)",
           "url": "https://ows.prod.digitalearthpacific.io/",
           "layers": "dep_s2_agc",
           "tileErrorHandlingOptions": {

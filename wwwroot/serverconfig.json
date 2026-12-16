@@ -1,38 +1,32 @@
 {
   "port": 3001,
+  "hostName": "maps.digitalearthpacific.org",
+  "trustedHosts": [
+    "maps.digitalearthpacific.org",
+    "maps.prod.digitalearthpacific.io",
+    "maps.staging.digitalearthpacific.io",
+    "localhost"
+  ],
   "allowProxyFor": [
-    "nicta.com.au",
-    "gov.au",
-    "csiro.au",
-    "arcgis.com",
-    "argo.jcommops.org",
-    "www.abc.net.au",
-    "geoserver.aurin.org.au",
-    "mapsengine.google.com",
-    "s3-ap-southeast-2.amazonaws.com",
-    "adelaidecitycouncil.com",
-    "www.dptiapps.com.au",
-    "geoserver-123.aodn.org.au",
-    "geoserver.imos.org.au",
-    "nci.org.au",
-    "static.nationalmap.nicta.com.au",
+    "digitalearthpacific.org",
+    "digitalearthpacific.io",
     "githubusercontent.com",
-    "gov",
-    "gov.uk",
-    "gov.nz",
-    "services.aremi.data61.io"
+    "arcgis.com",
+    "arcgisonline.com",
+    "copernicus.eu",
+    "pacificdata.org",
+    "spc.int",
+    "s3.us-west-2.amazonaws.com",
+    "s3.ap-southeast-2.amazonaws.com"
   ],
   "shareUrlPrefixes": {
     "s": {
       "service": "s3",
       "region": "ap-southeast-2",
       "bucket": "AWS_BUCKET_NAME",
-      "accessKeyId": "AWS_ACCESS_KEY_ID",
-      "secretAccessKey": "AWS_SECRET_ACCESS_KEY",
       "keyLength": 20
     }
   },
   "newShareUrlPrefix": "s",
-  "hostName": "https://maps.digitalearthpacific.org",
   "shareMaxRequestSize": "1024kb"
 }

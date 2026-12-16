@@ -81,6 +81,7 @@ jobs:
             const cfg = JSON.parse(fs.readFileSync("/app/serverconfig.json", "utf8"));
             const s3Cfg = cfg.shareUrlPrefixes.s;
             assert.equal(s3Cfg.bucket, "test-share-bucket");
+            assert.equal(s3Cfg.region, "us-west-2");
             assert.ok(!("accessKeyId" in s3Cfg) && !("secretAccessKey" in s3Cfg));
           '
 

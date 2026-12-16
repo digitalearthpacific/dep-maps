@@ -7,55 +7,95 @@
   },
   "catalog": [
     {
-      "id": "surface_reflectance_group",
+      "id": "satellite_imagery_group",
       "type": "group",
-      "name": "Analysis Ready Data",
+      "name": "Satellite Imagery",
       "members": [
         {
-          "type": "wms",
-          "name": "Landsat Surface Reflectance",
-          "url": "https://ows.prod.digitalearthpacific.io/",
-          "layers": "landsat-c2-l2-sr",
-          "timeFilterPropertyName": "data_available_for_dates",
-          "tileErrorHandlingOptions": {
-            "thresholdBeforeDisablingItem": 20,
-            "ignoreUnknownTileErrors": true
-          }
+          "id": "geomadgroup",
+          "type": "group",
+          "name": "Geometric Median and Median Absolute Deviation (GeoMAD)",
+          "members": [
+            {
+              "id": "J8gpm2I3gB77",
+              "name": "Landsat GeoMAD 2000-2025 (Alpha)",
+              "type": "wms",
+              "url": "https://ows.prod.digitalearthpacific.io/",
+              "layers": "dep_ls_geomad",
+              "opacity": 1,
+              "rectangle": {
+                "east": 180,
+                "north": 25,
+                "south": -35,
+                "west": -180
+              },
+              "dateFormat": "UTC:yyyy"
+            },
+            {
+              "id": "J8gpm2I3gB78",
+              "name": "Sentinel-2 GeoMAD 2017-2025 (Alpha)",
+              "type": "wms",
+              "url": "https://ows.prod.digitalearthpacific.io/",
+              "layers": "dep_s2_geomad",
+              "opacity": 1,
+              "rectangle": {
+                "east": 180,
+                "north": 25,
+                "south": -35,
+                "west": -180
+              },
+              "dateFormat": "UTC:yyyy"
+            },
+            {
+              "id": "J8gpm2I3gB79",
+              "name": "Sentinel-1 GeoMAD 2017-2025 (Alpha)",
+              "type": "wms",
+              "url": "https://ows.prod.digitalearthpacific.io/",
+              "layers": "dep_s1_geomad",
+              "opacity": 1,
+              "rectangle": {
+                "east": 180,
+                "north": 25,
+                "south": -35,
+                "west": -180
+              },
+              "dateFormat": "UTC:yyyy"
+            }
+          ]
         },
         {
-          "type": "wms",
-          "name": "Sentinel-2 Surface Reflectance",
-          "url": "https://ows.prod.digitalearthpacific.io/",
-          "layers": "sentinel_2_c1_l2a",
-          "timeFilterPropertyName": "data_available_for_dates",
-          "tileErrorHandlingOptions": {
-            "thresholdBeforeDisablingItem": 20,
-            "ignoreUnknownTileErrors": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "wmts",
-      "isGeoServer": "false",
-      "name": "Pacific Coastlines (Beta)",
-      "url": "https://tileserver.prod.digitalearthpacific.io/styles/coastlines/wmts.xml",
-      "description": "The Digital Earth Pacific coastlines product is a representation of annual shoreline positions. It estimates the edge of water location at near mean tide level within each year. It is currently a beta-level product for 2000-2023 and undergoing additional development, uncertainty masking, and validation. The years of available data vary based on the availability of source Landsat satellite imagery within a particular location. The coastlines product can be useful for monitoring patterns of movement in annual shoreline locations and determining the velocity and direction of any changes. The product does not attempt to determine causal factors for any observed changes. It may be used in combination with local observations and knowledge, or other external information to better understand possible causes and effects. Current coastlines version: 0.7.0.55",
-      "layer": "coastlines-256",
-      "style": "default",
-      "tileErrorHandlingOptions": {
-        "thresholdBeforeDisablingItem": 20,
-        "ignoreUnknownTileErrors": true
-      },
-      "availableStyles": [
-        {
-          "layerName": "coastlines-256",
-          "styles": [
+          "id": "surface_reflectance_group",
+          "type": "group",
+          "name": "Analysis Ready Data",
+          "members": [
             {
-              "identifier": "default",
-              "isDefault": "true",
-              "legend": {
-                "url": "https://raw.githubusercontent.com/digitalearthpacific/dep-coastlines/main/docs/DEP_Coastlines_legend.png"
+              "id": "dep_landsat_sr",
+              "shareKeys": [
+                "surface_reflectance_group/Landsat Surface Reflectance"
+              ],
+              "type": "wms",
+              "name": "Landsat Surface Reflectance",
+              "url": "https://ows.prod.digitalearthpacific.io/",
+              "layers": "landsat-c2-l2-sr",
+              "timeFilterPropertyName": "data_available_for_dates",
+              "tileErrorHandlingOptions": {
+                "thresholdBeforeDisablingItem": 20,
+                "ignoreUnknownTileErrors": true
+              }
+            },
+            {
+              "id": "dep_s2_sr",
+              "shareKeys": [
+                "surface_reflectance_group/Sentinel-2 Surface Reflectance"
+              ],
+              "type": "wms",
+              "name": "Sentinel-2 Surface Reflectance",
+              "url": "https://ows.prod.digitalearthpacific.io/",
+              "layers": "sentinel_2_c1_l2a",
+              "timeFilterPropertyName": "data_available_for_dates",
+              "tileErrorHandlingOptions": {
+                "thresholdBeforeDisablingItem": 20,
+                "ignoreUnknownTileErrors": true
               }
             }
           ]
@@ -63,13 +103,208 @@
       ]
     },
     {
-      "id": "wofs_group",
+      "id": "land_and_vegetation_group",
       "type": "group",
-      "name": "Water Observations from Space (Beta)",
+      "name": "Land & Vegetation",
       "members": [
         {
+          "id": "dep_s2_agc",
           "type": "wms",
-          "name": "WOfS all-time summary (Beta)",
+          "name": "Pacific Above-Ground Carbon (Alpha)",
+          "url": "https://ows.prod.digitalearthpacific.io/",
+          "layers": "dep_s2_agc",
+          "tileErrorHandlingOptions": {
+            "thresholdBeforeDisablingItem": 20,
+            "ignoreUnknownTileErrors": true
+          },
+          "dateFormat": "UTC:yyyy"
+        },
+        {
+          "id": "dep_s2_vegheight",
+          "shareKeys": [
+            "//Pacific Vegetation Height (Alpha)"
+          ],
+          "type": "wms",
+          "name": "Pacific Vegetation Height (Alpha)",
+          "url": "https://ows.prod.digitalearthpacific.io/",
+          "layers": "dep_s2_vegheight",
+          "tileErrorHandlingOptions": {
+            "thresholdBeforeDisablingItem": 20,
+            "ignoreUnknownTileErrors": true
+          },
+          "dateFormat": "UTC:yyyy-mm"
+        },
+        {
+          "id": "mangroves_group",
+          "type": "group",
+          "name": "Mangroves",
+          "members": [
+            {
+              "id": "dep_mangroves",
+              "shareKeys": [
+                "//Pacific Mangroves (Beta)"
+              ],
+              "type": "wms",
+              "name": "Pacific Mangroves (Beta)",
+              "url": "https://ows.prod.digitalearthpacific.io/",
+              "layers": "mangroves",
+              "tileErrorHandlingOptions": {
+                "thresholdBeforeDisablingItem": 20,
+                "ignoreUnknownTileErrors": true
+              },
+              "dateFormat": "UTC:yyyy"
+            },
+            {
+              "id": "dep_s2_ammi",
+              "shareKeys": [
+                "//Pacific  Automatic Mangrove Map and Index (Alpha)"
+              ],
+              "type": "wms",
+              "name": "Pacific Automatic Mangrove Map and Index (Alpha)",
+              "url": "https://ows.prod.digitalearthpacific.io/",
+              "layers": "dep_s2_ammi",
+              "tileErrorHandlingOptions": {
+                "thresholdBeforeDisablingItem": 20,
+                "ignoreUnknownTileErrors": true
+              },
+              "dateFormat": "UTC:yyyy"
+            }
+          ]
+        },
+        {
+          "id": "fc_group",
+          "type": "group",
+          "name": "Fractional Cover (Alpha)",
+          "members": [
+            {
+              "id": "dep_ls_fc_summary_annual",
+              "shareKeys": [
+                "fc_group/Fractional Cover Annual Summary (alpha)"
+              ],
+              "type": "wms",
+              "name": "Fractional Cover Annual Summary (Alpha)",
+              "url": "https://ows.prod.digitalearthpacific.io/",
+              "layers": "dep_ls_fc_summary_annual",
+              "tileErrorHandlingOptions": {
+                "thresholdBeforeDisablingItem": 20,
+                "ignoreUnknownTileErrors": true
+              },
+              "dateFormat": "UTC:yyyy"
+            },
+            {
+              "id": "dep_ls_fc",
+              "shareKeys": [
+                "fc_group/Fractional Cover Daily (alpha)"
+              ],
+              "type": "wms",
+              "name": "Fractional Cover Daily (Alpha)",
+              "url": "https://ows.prod.digitalearthpacific.io/",
+              "layers": "dep_ls_fc",
+              "timeFilterPropertyName": "data_available_for_dates",
+              "tileErrorHandlingOptions": {
+                "thresholdBeforeDisablingItem": 20,
+                "ignoreUnknownTileErrors": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coasts_and_marine_group",
+      "type": "group",
+      "name": "Coasts & Marine",
+      "members": [
+        {
+          "id": "dep_coastlines",
+          "shareKeys": [
+            "//Pacific Coastlines (Beta)"
+          ],
+          "type": "wmts",
+          "isGeoServer": "false",
+          "name": "Pacific Coastlines (Beta)",
+          "url": "https://tileserver.prod.digitalearthpacific.io/styles/coastlines/wmts.xml",
+          "description": "The Digital Earth Pacific coastlines product is a representation of annual shoreline positions. It estimates the edge of water location at near mean tide level within each year. It is currently a beta-level product for 2000-2023 and undergoing additional development, uncertainty masking, and validation. The years of available data vary based on the availability of source Landsat satellite imagery within a particular location. The coastlines product can be useful for monitoring patterns of movement in annual shoreline locations and determining the velocity and direction of any changes. The product does not attempt to determine causal factors for any observed changes. It may be used in combination with local observations and knowledge, or other external information to better understand possible causes and effects. Current coastlines version: 0.7.0.55",
+          "layer": "coastlines-256",
+          "style": "default",
+          "tileErrorHandlingOptions": {
+            "thresholdBeforeDisablingItem": 20,
+            "ignoreUnknownTileErrors": true
+          },
+          "availableStyles": [
+            {
+              "layerName": "coastlines-256",
+              "styles": [
+                {
+                  "identifier": "default",
+                  "isDefault": "true",
+                  "legend": {
+                    "url": "https://raw.githubusercontent.com/digitalearthpacific/dep-coastlines/main/docs/DEP_Coastlines_legend.png"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dep_s2ls_intertidal",
+          "shareKeys": [
+            "//Pacific Intertidal Model (Alpha)"
+          ],
+          "type": "wms",
+          "name": "Pacific Intertidal Model (Alpha)",
+          "url": "https://ows.prod.digitalearthpacific.io/",
+          "layers": "dep_s2ls_intertidal",
+          "tileErrorHandlingOptions": {
+            "thresholdBeforeDisablingItem": 20,
+            "ignoreUnknownTileErrors": true
+          },
+          "dateFormat": "UTC:yyyy"
+        },
+        {
+          "id": "dep_sdb",
+          "shareKeys": [
+            "//Pacific Satellite Derived Bathymetry (Alpha)"
+          ],
+          "type": "wms",
+          "name": "Pacific Satellite Derived Bathymetry (Alpha)",
+          "url": "https://ows.prod.digitalearthpacific.io/",
+          "layers": "sdb",
+          "tileErrorHandlingOptions": {
+            "thresholdBeforeDisablingItem": 20,
+            "ignoreUnknownTileErrors": true
+          },
+          "dateFormat": "UTC:yyyy"
+        },
+        {
+          "id": "dep_s2_seagrass",
+          "shareKeys": [
+            "//Pacific Seagrass (Alpha)"
+          ],
+          "type": "wms",
+          "name": "Pacific Seagrass (Alpha)",
+          "url": "https://ows.prod.digitalearthpacific.io/",
+          "layers": "dep_s2_seagrass",
+          "tileErrorHandlingOptions": {
+            "thresholdBeforeDisablingItem": 20,
+            "ignoreUnknownTileErrors": true
+          },
+          "dateFormat": "UTC:yyyy"
+        }
+      ]
+    },
+    {
+      "id": "wofs_group",
+      "type": "group",
+      "name": "Surface Water",
+      "members": [
+        {
+          "id": "dep_wofs_summary_alltime",
+          "shareKeys": [
+            "wofs_group/WOfS all-time summary (Beta)"
+          ],
+          "type": "wms",
+          "name": "WOfS All-Time Summary (Beta)",
           "url": "https://ows.prod.digitalearthpacific.io/",
           "layers": "wofs_ls_summary_alltime",
           "tileErrorHandlingOptions": {
@@ -78,8 +313,12 @@
           }
         },
         {
+          "id": "dep_wofs_summary_annual",
+          "shareKeys": [
+            "wofs_group/WOfS annual summary (Beta)"
+          ],
           "type": "wms",
-          "name": "WOfS annual summary (Beta)",
+          "name": "WOfS Annual Summary (Beta)",
           "url": "https://ows.prod.digitalearthpacific.io/",
           "layers": "wofs_ls_summary_annual",
           "tileErrorHandlingOptions": {
@@ -89,6 +328,10 @@
           "dateFormat": "UTC:yyyy"
         },
         {
+          "id": "dep_ls_wofl",
+          "shareKeys": [
+            "wofs_group/Water Observation Feature Layer Daily (Beta)"
+          ],
           "type": "wms",
           "name": "Water Observation Feature Layer Daily (Beta)",
           "url": "https://ows.prod.digitalearthpacific.io/",
@@ -102,144 +345,19 @@
       ]
     },
     {
-      "type": "wms",
-      "name": "Pacific Mangroves (Beta)",
-      "url": "https://ows.prod.digitalearthpacific.io/",
-      "layers": "mangroves",
-      "tileErrorHandlingOptions": {
-        "thresholdBeforeDisablingItem": 20,
-        "ignoreUnknownTileErrors": true
-      },
-      "dateFormat": "UTC:yyyy"
-    },
-    {
-      "type": "wms",
-      "name": "Pacific  Automatic Mangrove Map and Index (Alpha)",
-      "url": "https://ows.prod.digitalearthpacific.io/",
-      "layers": "dep_s2_ammi",
-      "tileErrorHandlingOptions": {
-        "thresholdBeforeDisablingItem": 20,
-        "ignoreUnknownTileErrors": true
-      },
-      "dateFormat": "UTC:yyyy"
-    },
-    {
-      "type": "wms",
-      "name": "Pacific Seagrass (Alpha)",
-      "url": "https://ows.prod.digitalearthpacific.io/",
-      "layers": "dep_s2_seagrass",
-      "tileErrorHandlingOptions": {
-        "thresholdBeforeDisablingItem": 20,
-        "ignoreUnknownTileErrors": true
-      },
-      "dateFormat": "UTC:yyyy"
-    },
-    {
-      "type": "wms",
-      "name": "Pacific Satellite Derived Bathymetry (Alpha)",
-      "url": "https://ows.prod.digitalearthpacific.io/",
-      "layers": "sdb",
-      "tileErrorHandlingOptions": {
-        "thresholdBeforeDisablingItem": 20,
-        "ignoreUnknownTileErrors": true
-      },
-      "dateFormat": "UTC:yyyy"
-    },
-    {
-      "type": "wms",
-      "name": "Pacific Vegetation Height (Alpha)",
-      "url": "https://ows.prod.digitalearthpacific.io/",
-      "layers": "dep_s2_vegheight",
-      "tileErrorHandlingOptions": {
-        "thresholdBeforeDisablingItem": 20,
-        "ignoreUnknownTileErrors": true
-      },
-      "dateFormat": "UTC:yyyy-mm"
-    },
-    {
-      "type": "wms",
-      "name": "Fiji Development Minerals Monitoring (Beta)",
-      "url": "https://ows.prod.digitalearthpacific.io/",
-      "layers": "dep_s2s1_mrd",
-      "tileErrorHandlingOptions": {
-        "thresholdBeforeDisablingItem": 20,
-        "ignoreUnknownTileErrors": true
-      },
-      "dateFormat": "UTC:yyyy"
-    },
-    {
-      "id": "geomadgroup",
+      "id": "other_group",
       "type": "group",
-      "name": "Geometric Median and Median Absolute Deviation (GeoMAD)",
+      "name": "Other",
       "members": [
         {
-          "id": "J8gpm2I3gB77",
-          "name": "Landsat GeoMAD 2000-2025 (Alpha)",
+          "id": "dep_s2s1_mrd",
+          "shareKeys": [
+            "//Fiji Development Minerals Monitoring (Beta)"
+          ],
           "type": "wms",
+          "name": "Fiji Development Minerals Monitoring (Beta)",
           "url": "https://ows.prod.digitalearthpacific.io/",
-          "layers": "dep_ls_geomad",
-          "opacity": 1,
-          "rectangle": {
-            "east": 180,
-            "north": 25,
-            "south": -35,
-            "west": -180
-          },
-          "dateFormat": "UTC:yyyy"
-        },
-        {
-          "id": "J8gpm2I3gB78",
-          "name": "Sentinel-2 GeoMAD 2017-2025 (Alpha)",
-          "type": "wms",
-          "url": "https://ows.prod.digitalearthpacific.io/",
-          "layers": "dep_s2_geomad",
-          "opacity": 1,
-          "rectangle": {
-            "east": 180,
-            "north": 25,
-            "south": -35,
-            "west": -180
-          },
-          "dateFormat": "UTC:yyyy"
-        },
-        {
-          "id": "J8gpm2I3gB79",
-          "name": "Sentinel-1 GeoMAD 2017-2025 (Alpha)",
-          "type": "wms",
-          "url": "https://ows.prod.digitalearthpacific.io/",
-          "layers": "dep_s1_geomad",
-          "opacity": 1,
-          "rectangle": {
-            "east": 180,
-            "north": 25,
-            "south": -35,
-            "west": -180
-          },
-          "dateFormat": "UTC:yyyy"
-        }
-      ]
-    },
-    {
-      "type": "wms",
-      "name": "Pacific Intertidal Model (Alpha)",
-      "url": "https://ows.prod.digitalearthpacific.io/",
-      "layers": "dep_s2ls_intertidal",
-      "tileErrorHandlingOptions": {
-        "thresholdBeforeDisablingItem": 20,
-        "ignoreUnknownTileErrors": true
-      },
-      "dateFormat": "UTC:yyyy"
-    },
-    {
-      "id": "fc_group",
-      "type": "group",
-      "name": "Fractional Cover (alpha)",
-      "members": [
-        {
-          "type": "wms",
-          "name": "Fractional Cover Annual Summary (alpha)",
-          "url": "https://ows.prod.digitalearthpacific.io/",
-          "layers": "dep_ls_fc_summary_annual",
+          "layers": "dep_s2s1_mrd",
           "tileErrorHandlingOptions": {
             "thresholdBeforeDisablingItem": 20,
             "ignoreUnknownTileErrors": true
@@ -247,125 +365,93 @@
           "dateFormat": "UTC:yyyy"
         },
         {
-          "type": "wms",
-          "name": "Fractional Cover Daily (alpha)",
-          "url": "https://ows.prod.digitalearthpacific.io/",
-          "layers": "dep_ls_fc",
-          "timeFilterPropertyName": "data_available_for_dates",
-          "tileErrorHandlingOptions": {
-            "thresholdBeforeDisablingItem": 20,
-            "ignoreUnknownTileErrors": true
-          }
-        }
-      ]
-    },
-    {
-      "id": "IaRi3Qn1pj",
-      "type": "group",
-      "name": "Cloudless Mosaics",
-      "members": [
-        {
-          "id": "lIvVnuKJA9",
-          "name": "Sentinel-2 Cloudless 2017",
-          "type": "wms",
-          "url": "https://tiles.maps.eox.at/wms/",
-          "layers": "s2cloudless-2017_3857",
-          "opacity": 1
-        },
-        {
-          "id": "jCJmccfll6",
-          "name": "Sentinel-2 Cloudless 2018",
-          "type": "wms",
-          "url": "https://tiles.maps.eox.at/wms/",
-          "layers": "s2cloudless-2018_3857",
-          "opacity": 1
-        },
-        {
-          "id": "HrWLyyyo6V",
-          "name": "Sentinel-2 Cloudless 2019",
-          "type": "wms",
-          "url": "https://tiles.maps.eox.at/wms/",
-          "layers": "s2cloudless-2019_3857",
-          "opacity": 1
-        },
-        {
-          "id": "M8gpm2I3gB",
-          "name": "Sentinel-2 Cloudless 2020",
-          "type": "wms",
-          "url": "https://tiles.maps.eox.at/wms/",
-          "layers": "s2cloudless-2020_3857",
-          "opacity": 1
-        },
-        {
-          "id": "F8gpm2I3gBdf2",
-          "name": "Sentinel-2 Cloudless 2021",
-          "type": "wms",
-          "url": "https://tiles.maps.eox.at/wms/",
-          "layers": "s2cloudless-2021_3857",
-          "opacity": 1
-        },
-        {
-          "id": "L8gpm2I3gBd4",
-          "name": "Sentinel-2 Cloudless 2022",
-          "type": "wms",
-          "url": "https://tiles.maps.eox.at/wms/",
-          "layers": "s2cloudless-2022_3857",
-          "opacity": 1
-        },
-        {
-          "id": "K8gpm2I3gB89",
-          "name": "Sentinel-2 Cloudless 2023",
-          "type": "wms",
-          "url": "https://tiles.maps.eox.at/wms/",
-          "layers": "s2cloudless-2023_3857",
-          "opacity": 1
-        },
-        {
-          "type": "wms",
-          "name": "Sentinel-2 Cloudless Mosaic (Quarterly) - CDSE (2020-2025)",
-          "description": "Copernicus Sentinel-2 L2A - Quarterly Cloudless Mosaics (2020-2025). Use the 'Time' dropdown to select dates.",
-          "url": "https://sh.dataspace.copernicus.eu/ogc/wms/f1b217d7-489e-4dc0-8094-0275e7acf739",
-          "layers": "CLOUDLESS-MOSAIC-TRUE-COLOR",
-          "parameters": {
-            "format": "image/png",
-            "style": "default",
-            "transparent": "true"
-          },
-          "maxScaleDenominator": 1000000,
-          "maxRefreshIntervals": 50000,
-          "currentTime": "2025-07-01T00:00:00Z",
-          "initialTimeSource": "none",
-          "modelDimensions": [
+          "id": "IaRi3Qn1pj",
+          "type": "group",
+          "name": "Cloudless Mosaics",
+          "members": [
             {
-              "id": "quarter",
-              "name": "Time",
-              "selectedId": "2025-07-01",
-              "options": [
-                { "id": "2020-01-01", "name": "2020-01", "value": { "currentTime": "2020-01-01T00:00:00Z" } },
-                { "id": "2020-04-01", "name": "2020-04", "value": { "currentTime": "2020-04-01T00:00:00Z" } },
-                { "id": "2020-07-01", "name": "2020-07", "value": { "currentTime": "2020-07-01T00:00:00Z" } },
-                { "id": "2020-10-01", "name": "2020-10", "value": { "currentTime": "2020-10-01T00:00:00Z" } },
-                { "id": "2021-01-01", "name": "2021-01", "value": { "currentTime": "2021-01-01T00:00:00Z" } },
-                { "id": "2021-04-01", "name": "2021-04", "value": { "currentTime": "2021-04-01T00:00:00Z" } },
-                { "id": "2021-07-01", "name": "2021-07", "value": { "currentTime": "2021-07-01T00:00:00Z" } },
-                { "id": "2021-10-01", "name": "2021-10", "value": { "currentTime": "2021-10-01T00:00:00Z" } },
-                { "id": "2022-01-01", "name": "2022-01", "value": { "currentTime": "2022-01-01T00:00:00Z" } },
-                { "id": "2022-04-01", "name": "2022-04", "value": { "currentTime": "2022-04-01T00:00:00Z" } },
-                { "id": "2022-07-01", "name": "2022-07", "value": { "currentTime": "2022-07-01T00:00:00Z" } },
-                { "id": "2022-10-01", "name": "2022-10", "value": { "currentTime": "2022-10-01T00:00:00Z" } },
-                { "id": "2023-01-01", "name": "2023-01", "value": { "currentTime": "2023-01-01T00:00:00Z" } },
-                { "id": "2023-04-01", "name": "2023-04", "value": { "currentTime": "2023-04-01T00:00:00Z" } },
-                { "id": "2023-07-01", "name": "2023-07", "value": { "currentTime": "2023-07-01T00:00:00Z" } },
-                { "id": "2023-10-01", "name": "2023-10", "value": { "currentTime": "2023-10-01T00:00:00Z" } },
-                { "id": "2024-01-01", "name": "2024-01", "value": { "currentTime": "2024-01-01T00:00:00Z" } },
-                { "id": "2024-04-01", "name": "2024-04", "value": { "currentTime": "2024-04-01T00:00:00Z" } },
-                { "id": "2024-07-01", "name": "2024-07", "value": { "currentTime": "2024-07-01T00:00:00Z" } },
-                { "id": "2024-10-01", "name": "2024-10", "value": { "currentTime": "2024-10-01T00:00:00Z" } },
-                { "id": "2025-01-01", "name": "2025-01",  "value": { "currentTime": "2025-01-01T00:00:00Z" }  },
-                { "id": "2025-04-01", "name": "2025-04",  "value": { "currentTime": "2025-04-01T00:00:00Z" }  },
-                { "id": "2025-07-01", "name": "2025-07",  "value": { "currentTime": "2025-07-01T00:00:00Z" }  }
+              "id": "eox_s2_cloudless",
+              "name": "Sentinel-2 Cloudless (Annual) - EOX (2017-2025)",
+              "description": "EOX Sentinel-2 Cloudless annual mosaics (2017-2025). Use the 'Year' dropdown to select a year.",
+              "type": "wms",
+              "url": "https://tiles.maps.eox.at/wms/",
+              "layers": "s2cloudless-2025_3857",
+              "opacity": 1,
+              "modelDimensions": [
+                {
+                  "id": "year",
+                  "name": "Year",
+                  "selectedId": "2025",
+                  "options": [
+                    { "id": "2017", "name": "2017", "value": { "layers": "s2cloudless-2017_3857" } },
+                    { "id": "2018", "name": "2018", "value": { "layers": "s2cloudless-2018_3857" } },
+                    { "id": "2019", "name": "2019", "value": { "layers": "s2cloudless-2019_3857" } },
+                    { "id": "2020", "name": "2020", "value": { "layers": "s2cloudless-2020_3857" } },
+                    { "id": "2021", "name": "2021", "value": { "layers": "s2cloudless-2021_3857" } },
+                    { "id": "2022", "name": "2022", "value": { "layers": "s2cloudless-2022_3857" } },
+                    { "id": "2023", "name": "2023", "value": { "layers": "s2cloudless-2023_3857" } },
+                    { "id": "2024", "name": "2024", "value": { "layers": "s2cloudless-2024_3857" } },
+                    { "id": "2025", "name": "2025", "value": { "layers": "s2cloudless-2025_3857" } }
                   ]
                 }
+              ]
+            },
+            {
+              "id": "cdse_s2_cloudless_quarterly",
+              "shareKeys": [
+                "IaRi3Qn1pj/Sentinel-2 Cloudless Mosaic (Quarterly) - CDSE (2020-2025)"
+              ],
+              "type": "wms",
+              "name": "Sentinel-2 Cloudless Mosaic (Quarterly) - CDSE (2020-2026)",
+              "description": "Copernicus Sentinel-2 L2A - Quarterly Cloudless Mosaics (2020-2026). Use the 'Time' dropdown to select dates.",
+              "url": "https://sh.dataspace.copernicus.eu/ogc/wms/f1b217d7-489e-4dc0-8094-0275e7acf739",
+              "layers": "CLOUDLESS-MOSAIC-TRUE-COLOR",
+              "parameters": {
+                "format": "image/png",
+                "style": "default",
+                "transparent": "true"
+              },
+              "maxScaleDenominator": 1000000,
+              "maxRefreshIntervals": 50000,
+              "currentTime": "2026-07-01T00:00:00Z",
+              "initialTimeSource": "none",
+              "modelDimensions": [
+                {
+                  "id": "quarter",
+                  "name": "Time",
+                  "selectedId": "2026-07-01",
+                  "options": [
+                    { "id": "2020-01-01", "name": "2020-01", "value": { "currentTime": "2020-01-01T00:00:00Z" } },
+                    { "id": "2020-04-01", "name": "2020-04", "value": { "currentTime": "2020-04-01T00:00:00Z" } },
+                    { "id": "2020-07-01", "name": "2020-07", "value": { "currentTime": "2020-07-01T00:00:00Z" } },
+                    { "id": "2020-10-01", "name": "2020-10", "value": { "currentTime": "2020-10-01T00:00:00Z" } },
+                    { "id": "2021-01-01", "name": "2021-01", "value": { "currentTime": "2021-01-01T00:00:00Z" } },
+                    { "id": "2021-04-01", "name": "2021-04", "value": { "currentTime": "2021-04-01T00:00:00Z" } },
+                    { "id": "2021-07-01", "name": "2021-07", "value": { "currentTime": "2021-07-01T00:00:00Z" } },
+                    { "id": "2021-10-01", "name": "2021-10", "value": { "currentTime": "2021-10-01T00:00:00Z" } },
+                    { "id": "2022-01-01", "name": "2022-01", "value": { "currentTime": "2022-01-01T00:00:00Z" } },
+                    { "id": "2022-04-01", "name": "2022-04", "value": { "currentTime": "2022-04-01T00:00:00Z" } },
+                    { "id": "2022-07-01", "name": "2022-07", "value": { "currentTime": "2022-07-01T00:00:00Z" } },
+                    { "id": "2022-10-01", "name": "2022-10", "value": { "currentTime": "2022-10-01T00:00:00Z" } },
+                    { "id": "2023-01-01", "name": "2023-01", "value": { "currentTime": "2023-01-01T00:00:00Z" } },
+                    { "id": "2023-04-01", "name": "2023-04", "value": { "currentTime": "2023-04-01T00:00:00Z" } },
+                    { "id": "2023-07-01", "name": "2023-07", "value": { "currentTime": "2023-07-01T00:00:00Z" } },
+                    { "id": "2023-10-01", "name": "2023-10", "value": { "currentTime": "2023-10-01T00:00:00Z" } },
+                    { "id": "2024-01-01", "name": "2024-01", "value": { "currentTime": "2024-01-01T00:00:00Z" } },
+                    { "id": "2024-04-01", "name": "2024-04", "value": { "currentTime": "2024-04-01T00:00:00Z" } },
+                    { "id": "2024-07-01", "name": "2024-07", "value": { "currentTime": "2024-07-01T00:00:00Z" } },
+                    { "id": "2024-10-01", "name": "2024-10", "value": { "currentTime": "2024-10-01T00:00:00Z" } },
+                    { "id": "2025-01-01", "name": "2025-01", "value": { "currentTime": "2025-01-01T00:00:00Z" } },
+                    { "id": "2025-04-01", "name": "2025-04", "value": { "currentTime": "2025-04-01T00:00:00Z" } },
+                    { "id": "2025-07-01", "name": "2025-07", "value": { "currentTime": "2025-07-01T00:00:00Z" } },
+                    { "id": "2025-10-01", "name": "2025-10", "value": { "currentTime": "2025-10-01T00:00:00Z" } },
+                    { "id": "2026-01-01", "name": "2026-01", "value": { "currentTime": "2026-01-01T00:00:00Z" } },
+                    { "id": "2026-04-01", "name": "2026-04", "value": { "currentTime": "2026-04-01T00:00:00Z" } },
+                    { "id": "2026-07-01", "name": "2026-07", "value": { "currentTime": "2026-07-01T00:00:00Z" } }
+                  ]
+                }
+              ]
+            }
           ]
         }
       ]

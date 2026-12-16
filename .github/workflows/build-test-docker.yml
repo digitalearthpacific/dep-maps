@@ -75,13 +75,13 @@ jobs:
           echo "$html" | grep -q '<title>Digital Earth Pacific</title>'
           echo "$html" | grep -q 'id="svg-sprites"'
 
-          docker exec terria-test python3 -c '
-          import json
-          with open("/app/serverconfig.json") as f:
-              cfg = json.load(f)
-          s3_cfg = cfg["shareUrlPrefixes"]["s"]
-          assert s3_cfg["bucket"] == "test-share-bucket", cfg
-          assert "accessKeyId" not in s3_cfg and "secretAccessKey" not in s3_cfg, cfg
+          docker exec terria-test node --input-type=module -e '
+            import fs from "node:fs";
+            import assert from "node:assert/strict";
+            const cfg = JSON.parse(fs.readFileSync("/app/serverconfig.json", "utf8"));
+            const s3Cfg = cfg.shareUrlPrefixes.s;
+            assert.equal(s3Cfg.bucket, "test-share-bucket");
+            assert.ok(!("accessKeyId" in s3Cfg) && !("secretAccessKey" in s3Cfg));
           '
 
           logs=$(docker logs terria-test 2>&1)
